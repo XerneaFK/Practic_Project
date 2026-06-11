@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление сотрудника{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 450px; text-align: center;">
+    <h2>Подтверждение удаления</h2>
+    <p>Удалить сотрудника <strong>{{ sotrudnik.full_name }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">ДА, УДАЛИТЬ</button>
+        <a href="{% url 'sotrudnik_list' %}" class="cancel">ОТМЕНА</a>
+    </form>
+</div>
+{% endblock %}

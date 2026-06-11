@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление записи{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 450px; text-align: center;">
+    <h2>Подтверждение удаления</h2>
+    <p>Удалить запись о добыче от <strong>{{ fact.date|date:"d.m.Y" }}</strong> объёмом <strong>{{ fact.volume_tons }} т</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">ДА, УДАЛИТЬ</button>
+        <a href="{% url 'fact_dobycha_list' %}" class="cancel">ОТМЕНА</a>
+    </form>
+</div>
+{% endblock %}

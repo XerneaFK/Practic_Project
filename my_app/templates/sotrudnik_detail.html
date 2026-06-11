@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ sotrudnik.full_name }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2>{{ sotrudnik.full_name }}</h2>
+    <div class="card" style="margin-top:0">
+        <p><strong>Дата рождения:</strong> {{ sotrudnik.birth_date|date:"d.m.Y"|default:"-" }}</p>
+        <p><strong>Должность:</strong> {{ sotrudnik.dolgnost.name|default:"-" }}</p>
+        <p><strong>Участок:</strong> {{ sotrudnik.uchastok.name|default:"-" }}</p>
+        <p><strong>Бригада:</strong> {{ sotrudnik.brigada.name|default:"-" }}</p>
+        <p><strong>Дата приёма:</strong> {{ sotrudnik.hire_date|date:"d.m.Y" }}</p>
+        <p><strong>СНИЛС:</strong> {{ sotrudnik.snils|default:"-" }}</p>
+        <p><strong>ИНН:</strong> {{ sotrudnik.inn|default:"-" }}</p>
+        <p><strong>Телефон:</strong> {{ sotrudnik.phone|default:"-" }}</p>
+    </div>
+    <a href="{% url 'sotrudnik_list' %}" class="cancel">НАЗАД</a>
+    <a href="{% url 'sotrudnik_update' sotrudnik.id %}" class="edit" style="display: inline-block;">РЕДАКТИРОВАТЬ</a>
+    <a href="{% url 'sotrudnik_delete' sotrudnik.id %}" class="delete" style="display: inline-block;" onclick="return confirm('Удалить?')">УДАЛИТЬ</a>
+</div>
+{% endblock %}

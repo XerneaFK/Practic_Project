@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}План добычи{% endblock %}
+
+{% block content %}
+<a href="{% url 'plan_dobycha_create' %}" class="btn-add">+ ДОБАВИТЬ ПЛАН</a>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>Участок</th><th>Период</th><th>План (т)</th><th>Себестоимость (руб/т)</th></tr>
+        </thead>
+        <tbody>
+            {% for p in plans %}
+            <tr>
+                <td>{{ p.uchastok.name }}</td>
+                <td>{{ p.year_month|date:"F Y" }}</td>
+                <td>{{ p.plan_volume_tons }}</td>
+                <td>{{ p.plan_cost_per_ton|default:"-" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

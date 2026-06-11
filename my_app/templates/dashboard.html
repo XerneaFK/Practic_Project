@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Панель управления{% endblock %}
+
+{% block content %}
+<div class="cards">
+    <div class="stat-card"><h3>{{ sotrudnik_count }}</h3><p>Сотрудников</p></div>
+    <div class="stat-card"><h3>{{ uchastok_count }}</h3><p>Участков</p></div>
+    <div class="stat-card"><h3>{{ ekskavator_count }}</h3><p>Экскаваторов</p></div>
+    <div class="stat-card"><h3>{{ samosval_count }}</h3><p>Самосвалов</p></div>
+    <div class="stat-card"><h3>{{ today_dobycha|floatformat:0 }}</h3><p>Добыто сегодня (т)</p></div>
+</div>
+
+<div class="card">
+    <h2>Последние записи добычи</h2>
+    <table>
+        <thead><tr><th>Дата</th><th>Смена</th><th>Участок</th><th>Экскаватор</th><th>Объём (т)</th></tr></thead>
+        <tbody>
+            {% for item in recent_dobycha %}
+            <tr>
+                <td>{{ item.date|date:"d.m.Y" }}</td>
+                <td>{{ item.smena.number }}</td>
+                <td>{{ item.uchastok.name }}</td>
+                <td>{{ item.ekskavator.model }}</td>
+                <td>{{ item.volume_tons }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

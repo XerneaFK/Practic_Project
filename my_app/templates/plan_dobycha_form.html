@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2>{{ title }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">СОХРАНИТЬ</button>
+        <a href="{% url 'plan_dobycha_list' %}" class="cancel">ОТМЕНА</a>
+    </form>
+</div>
+{% endblock %}

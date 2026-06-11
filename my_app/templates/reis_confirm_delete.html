@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление рейса{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 450px; text-align: center;">
+    <h2>Подтверждение удаления</h2>
+    <p>Удалить рейс самосвала от <strong>{{ reis.date|date:"d.m.Y" }}</strong> объёмом <strong>{{ reis.volume_tons }} т</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">ДА, УДАЛИТЬ</button>
+        <a href="{% url 'reis_list' %}" class="cancel">ОТМЕНА</a>
+    </form>
+</div>
+{% endblock %}

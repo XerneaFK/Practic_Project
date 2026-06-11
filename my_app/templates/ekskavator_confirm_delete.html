@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление экскаватора{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 450px; text-align: center;">
+    <h2>Подтверждение удаления</h2>
+    <p>Удалить экскаватор <strong>{{ ekskavator.model }} - {{ ekskavator.inv_number }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">ДА, УДАЛИТЬ</button>
+        <a href="{% url 'ekskavator_list' %}" class="cancel">ОТМЕНА</a>
+    </form>
+</div>
+{% endblock %}

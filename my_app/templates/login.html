@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Разрез Майрыхский — Авторизация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a2a3a 0%, #0d1a24 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(30, 40, 50, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 48px;
+            display: inline-block;
+            background: #2c3e2f;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(255,215,0,0.3);
+        }
+
+        .logo h1 {
+            color: #ffd700;
+            font-size: 24px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #8a9ba8;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #c0cfda;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(20, 28, 35, 0.9);
+            border: 1px solid #3a4a55;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #e0e8f0;
+            transition: all 0.3s ease;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .input-group input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+            background: #1a2a30;
+        }
+
+        .input-group input::placeholder {
+            color: #5a6a75;
+        }
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding: 14px 45px 14px 16px;
+            background: rgba(20, 28, 35, 0.9);
+            border: 1px solid #3a4a55;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #e0e8f0;
+            transition: all 0.3s ease;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .password-wrapper input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+            background: #1a2a30;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #8a9ba8;
+            font-size: 18px;
+            user-select: none;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: #ffd700;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #ffd700, #e6be00);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a2a2a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+            background: linear-gradient(90deg, #ffe44d, #ffd700);
+        }
+
+        .error-message {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid rgba(220, 53, 69, 0.5);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 15px;
+            text-align: center;
+            color: #ff9999;
+            font-size: 13px;
+        }
+
+        .form-footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 11px;
+            color: #5a6a75;
+            border-top: 1px solid #2a3a44;
+            padding-top: 20px;
+        }
+
+        .credentials-hint {
+            position: fixed;
+            bottom: 8px;
+            right: 10px;
+            font-size: 9px;
+            color: rgba(255, 215, 0, 0.25);
+            background: rgba(0,0,0,0.15);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-family: monospace;
+            z-index: 999;
+            cursor: default;
+            transition: opacity 0.2s;
+            backdrop-filter: blur(2px);
+        }
+
+        .credentials-hint:hover {
+            color: rgba(255, 215, 0, 0.6);
+            background: rgba(0,0,0,0.25);
+        }
+
+        .industrial-decor {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 12px;
+            color: rgba(255,215,0,0.1);
+            font-family: monospace;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <div class="logo-icon">⛏️</div>
+                <h1>РАЗРЕЗ МАЙРЫХСКИЙ</h1>
+                <p>Автоматизированная система учёта добычи угля</p>
+            </div>
+
+            <form method="post" autocomplete="off">
+                {% csrf_token %}
+                <div class="input-group">
+                    <label>ЛОГИН</label>
+                    <input type="text" name="username" id="username" placeholder="Введите логин" required autofocus autocomplete="off">
+                </div>
+               <div class="input-group">
+    <label>ПАРОЛЬ</label>
+    <div class="password-wrapper">
+        <input type="password" name="password" id="password" placeholder="Введите пароль" required autocomplete="new-password">
+        <span class="toggle-password" onclick="togglePassword()">
+            <svg width="20" height="20" viewBox="0 0 16 12" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8 13.078c4.418 0 8-5 8-5s-3.582-5-8-5-8 5-8 5 3.582 5 8 5zm0-2a3 3 0 100-6 3 3 0 000 6zm0-1.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#8a9ba8"></path>
+            </svg>
+        </span>
+    </div>
+</div>
+                <button type="submit" class="login-btn">ВОЙТИ В СИСТЕМУ</button>
+
+                {% if error %}
+                <div class="error-message">
+                    ⚠ Ошибка: {{ error }}
+                </div>
+                {% endif %}
+            </form>
+
+            <div class="form-footer">
+                © 2026 ООО «Разрез Майрыхский»<br>
+                Система учёта добычи угля
+            </div>
+        </div>
+    </div>
+
+    <div class="credentials-hint">
+        admin / admin123 | dispetcher / disp123 | master / master123 | nachalnik / nach123 | ekskavator / eks123 | buhgalter / buh123 | voditel / vod123
+    </div>
+
+    <div class="industrial-decor">
+        [ MINE CONTROL v2.0 ]
+    </div>
+
+    <script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.querySelector('.toggle-password');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.406 1.125l-3.229 3.229C14.47 5.834 16 7.969 16 7.969s-3.582 5-8 5c-1.244 0-2.422-.397-3.472-.966l-3.372 3.372-.707-.707 3.2-3.2C1.451 9.997 0 7.969 0 7.969s3.582-5 8-5c1.17 0 2.28.351 3.282.867L14.7.418l.707.707zM8 4.969c.61 0 1.179.182 1.653.496L8.546 6.57a1.5 1.5 0 00-1.943 1.943L5.495 9.622A3 3 0 018 4.968zm-.742 4.304l-1.08 1.08a3 3 0 004.205-4.205l-1.079 1.08a1.5 1.5 0 01-2.046 2.046z" fill="#8a9ba8"></path>
+            </svg>`;
+        } else {
+             passwordInput.type = 'password';
+            toggleIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 16 12" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8 13.078c4.418 0 8-5 8-5s-3.582-5-8-5-8 5-8 5 3.582 5 8 5zm0-2a3 3 0 100-6 3 3 0 000 6zm0-1.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" fill="#8a9ba8"></path>
+            </svg>`;
+        }
+    }
+</script>
+</body>
+</html>
